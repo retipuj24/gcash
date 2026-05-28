@@ -1,0 +1,2 @@
+INSERT INTO APP_TRANSACTION (amount, name, account_id, trans_date, trans_to_id, trans_from_id)  VALUES (200, 'Linell Lepard', 802, '04/02/2002', 0, 802);
+INSERT INTO APP_TRANSACTION (amount, name, account_id, trans_date, trans_to_id, trans_from_id)  VALUES (300, 'Linell Lepard', 802, '04/02/2002', 0, 802);
