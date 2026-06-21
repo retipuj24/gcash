@@ -20,6 +20,9 @@ public interface BalanceRepository extends JpaRepository<Balance, Long>{
     @Transactional
     @Query(value = "UPDATE balance SET amount = :amount WHERE userId = :userId", nativeQuery = true)
     int updateStatusNative(@Param("status") BigDecimal amount, @Param("userId") Long userId);
-    
-    
+
+    /**
+     * SELECT * FROM APP_USERS, APP_BALANCE WHERE LOWER(APP_USERS.EMAIL) = LOWER('retipuj24@gmail.com') AND APP_USERS.ID=APP_BALANCE.USER_ID;
+     */
+      
 }

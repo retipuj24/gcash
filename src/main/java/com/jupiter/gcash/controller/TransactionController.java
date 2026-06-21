@@ -36,7 +36,7 @@ public class TransactionController {
     public ResponseEntity<Transaction> createUser(@RequestBody Transaction transaction) {
         // The save() method inserts the data into the database
         Transaction savedTransaction = transactionRepository.save(transaction);
-        System.out.println("........... " + savedTransaction);
+        // System.out.println("........... " + savedTransaction);
         return new ResponseEntity<>(savedTransaction, HttpStatus.CREATED);
     }
     

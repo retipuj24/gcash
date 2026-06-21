@@ -1,6 +1,5 @@
 package com.jupiter.gcash.repository;
 
-import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -12,7 +11,7 @@ import com.jupiter.gcash.model.User;
 public interface UserRepository extends JpaRepository<User, Long>{ 
     // Declare the method here
     Optional<User> findByEmail(String email);
-    Optional<User> findByPhoneNumber(String email);
+    Optional<User> findByPhoneNumber(String phoneNumber);
     
 
     // @Query(

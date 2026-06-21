@@ -37,14 +37,8 @@ public class UserController {
         return userRepository.findAll();       
     }
 
-    // @PutMapping("/users/{id}")
-    // public void updateUser(@PathVariable Long id, User user) {
-    //     user.setId(id);
-    //     userRepository.save(user);
-    // }
     @DeleteMapping("/users/{id}")
     public ResponseEntity<String> deleteUser(@PathVariable Long id) {
-        // userService.deleteUserById(id);
         userRepository.deleteById(id);
         return ResponseEntity.ok("User deleted successfully!");
     }
@@ -64,8 +58,6 @@ public class UserController {
         return userRepository.findByEmail(email);
     }
 
-    
-
     @PutMapping("/users/{id}")
     public void updateUser(@PathVariable Long id, @RequestBody User user) {
         userRepository.findById(id).ifPresent(u -> {
@@ -74,5 +66,22 @@ public class UserController {
         });
     }
 
+    // added code for getting user with pin required
+    // @PostMapping("/users/phoneNumber/{phoneNumber}/{pin}")
+    @PostMapping("/users/phoneNumber")
+    public Optional<User> getUserByPhoneNumber(
+                @RequestBody String phoneNumber,
+                @RequestBody String pin) {
+            return userRepository.findByPhoneNumber(phoneNumber)
+            .filter(u -> u.getPin().equals(pin));
+    }
+
+    @PostMapping("/users/email")
+    public Optional<User> getUserByEmail(
+                @RequestBody String email,
+                @RequestBody String pin) {
+            return userRepository.findByEmail(email)
+            .filter(u -> u.getPin().equals(pin));
+    }
 
 }

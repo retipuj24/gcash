@@ -2,15 +2,24 @@ package com.jupiter.gcash.service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+
 import com.jupiter.gcash.model.User;
+import com.jupiter.gcash.repository.UserRepository;
 
 
 
 public class UserAuthentication {
-    List<User> user;
+    @Autowired
+    private UserRepository userRepository;
 
-    public UserAuthentication() {
-        user = new ArrayList<>();
+    // List<User> user;
+
+    public UserAuthentication(UserRepository userRepository) {
+        // user = new ArrayList<>();
+        this.userRepository = userRepository;
     }
 
     public void registration(User nUser) {
@@ -27,19 +36,27 @@ public class UserAuthentication {
 
     }
 
-    public String login(String email, int pin) {
-        // return users.stream()
-        //     .filter(user -> user.getEmail().equals(email) && user.getPin() == pin)
-        //     .findFirst()
-        //     .map(user -> {
-        //         // System.out.println("Login successful. Welcome, " + user.getName() + "!");
-        //         return "Login successful. Welcome, " + user.getName() + "!";
-        //     })
-        //     .orElseGet(() -> {
-        //         // System.out.println("Invalid email or pin. Login failed.");
-        //         return "Invalid email or pin. Login failed.";
-        //     });   
-        return "";
+    public Optional<User> login(String emailOrNumInput, String pin) {
+        String email;
+        String phoneNumber;
+
+        if(EmailValidator.isValidEmail(emailOrNumInput)){
+            email = emailOrNumInput;
+            phoneNumber = "";
+            // Optional<User> user = userRepository.getUserByEmail(email, pin);
+            Optional<User> user = userRepository.findByEmail(email)
+                .filter(u -> u.getPin().equals(pin));
+            return user;
+
+        }else if(PhoneValidator.isValid(emailOrNumInput)){
+            email = "";
+            phoneNumber = emailOrNumInput;    
+            Optional<User> user = userRepository.findByPhoneNumber(phoneNumber)
+                .filter(u -> u.getPin().equals(pin));
+            return user;
+        }
+        // return null;
+        return Optional.empty();
     }
 
     public void logout() {
@@ -76,7 +93,7 @@ public class UserAuthentication {
     // Predicate isAllValid = user -> validateEmail(((User) user).getEmail()) && validatePin(((User) user).getPin());
     
     public static void main(String[] args) {
-        UserAuthentication authService = new UserAuthentication();
+        // UserAuthentication authService = new UserAuthentication();
         // authService.users.add(new User("John Doe", "john@example.com", "1234567890", 1234));
 
         // Test cases
